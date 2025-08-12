@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Анастасия Николаевна - Логопед-дефектолог</title>
+  <link rel="icon" type="pic/png" href="pic/favicon.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700&family=Nunito:wght@400;500;700&family=Poppins:wght@400;500;700&family=Raleway:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'Futura PT';
+      src: url('https://fonts.cdnfonts.com/css/futura-pt');
+      font-weight: 400, 500, 700;
+      font-style: normal;
+    }
+    body {
+      background: linear-gradient(135deg, #a5f3fc 0%, #6ee7b7 50%, #fefce8 100%);
+      font-family: 'Montserrat', 'Poppins', 'Raleway', sans-serif;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    h1, h2, h3, p, li, ul, label, input, select {
+      font-family: 'Montserrat', 'Poppins', 'Raleway', sans-serif;
+    }
+    nav a, button, a {
+      font-family: 'Futura PT', 'Nunito', 'Poppins', 'Raleway', sans-serif;
+    }
+    .modal {
+      display: none !important;
+    }
+    .modal.show {
+      display: flex !important;
+    }
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+    }
+    nav, footer {
+      background: linear-gradient(to right, #4bb3e1, #4ade80);
+    }
+    .profile-img {
+      border: 4px solid transparent;
+      background: linear-gradient(to right, #4bb3e1, #4ade80);
+      border-radius: 50%;
+      padding: 4px;
+    }
+    .social-button {
+      transition: all 0.3s ease;
+    }
+    .social-button:hover {
+      background: linear-gradient(to right, #4bb3e1, #4ade80);
+      color: white;
+    }
+    .form-input {
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .form-input:focus {
+      border-color: #4bb3e1;
+      box-shadow: 0 0 8px rgba(75, 179, 225, 0.3);
+      outline: none;
+    }
+    .form-button {
+      transition: all 0.3s ease;
+    }
+    .form-button:hover {
+      background: linear-gradient(to right, #4bb3e1, #4ade80);
+      color: white;
+    }
+    
+.reviews-slider {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 20px;
+  -webkit-overflow-scrolling: touch;
+  align-items: flex-start; /* каждая карточка по своей высоте */
+}
+
+.review-card {
+  flex: 0 0 auto;
+  width: 280px;
+  height: auto; /* подстраивается под текст */
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  font-size: 15px;
+  line-height: 1.5;
+  scroll-snap-align: start;
+  white-space: normal;
+}
+
+.reviews-slider::-webkit-scrollbar {
+  height: 8px;
+}
+.reviews-slider::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+.reviews-slider::-webkit-scrollbar-thumb {
+  background: #4bb3e1;
+  border-radius: 4px;
+}
+.reviews-slider::-webkit-scrollbar-thumb:hover {
+  background: #4ade80;
+}
+
+    /* Cabinet image styles */
+    .cabinet-grid img {
+      width: 100%;
+      max-width: 280px;
+      height: 200px;
+      object-fit: cover;
+      aspect-ratio: 4/3;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    }
+    .cabinet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      justify-items: center;
+    }
+    /* Animation styles */
+    .animate-section {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 0.6s ease-out forwards;
+    }
+    @keyframes fadeInUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    #about { animation-delay: 0.2s; }
+    #services { animation-delay: 0.4s; }
+    #cabinet { animation-delay: 0.6s; }
+    #reviews { animation-delay: 0.8s; }
+    #contacts { animation-delay: 1.0s; }
+    nav { animation-delay: 0s; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 w-full text-white py-4 z-10 animate-section">
+    <div class="max-w-6xl mx-auto px-4 flex justify-center space-x-4 md:space-x-8">
+      <a href="#about" class="text-sm md:text-lg hover:underline">Обо мне</a>
+      <a href="#services" class="text-sm md:text-lg hover:underline">Услуги</a>
+      <a href="#cabinet" class="text-sm md:text-lg hover:underline">Кабинет</a>
+      <a href="#reviews" class="text-sm md:text-lg hover:underline">Отзывы</a>
+      <a href="#contacts" class="text-sm md:text-lg hover:underline">Запись</a>
+    </div>
+  </nav>
+
+  <!-- Header + About -->
+  <section id="about" class="pt-24 pb-12 animate-section">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col items-center justify-center text-center gap-6 p-10 md:p-12">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-800">Анастасия Николаевна</h1>
+        <p class="text-2xl md:text-2xl mt-2 text-gray-700">Логопед-дефектолог, стану лучшим другом для вашего ребёнка</p>
+        <img src="https://avatars.mds.yandex.net/get-yapic/48449/zwV57IMFIngDhUoi1vxNqDxrbo-1/orig" alt="Анастасия Николаевна" class="w-56 h-56 md:w-72 md:h-72 rounded-full profile-img mx-auto">
+        <p class="text-2xl md:text-2xl mt-4 text-gray-700">Практикующий специалист с высшим специальным (дефектологическим) образованием. Опыт работы: 5 лет. Провожу коррекционные, развивающие, а также занятия по подготовке к школе очно и онлайн.</p>
+        <a href="#contacts" class="mt-6 inline-block border-2 border-gray-400 bg-transparent text-gray-700 px-4 py-4 rounded-md hover:bg-gradient-to-r hover:from-blue-500 hover:to-green-400 hover:text-white transition text-lg">Записаться</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="bg-white/90 py-12 animate-section">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-800">Услуги</h2>
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Коррекционные занятия -->
+        <div class="bg-white p-6 rounded-xl shadow-md card-hover min-h-[250px]">
+          <div class="flex items-center mb-4">
+            <svg class="w-8 h-8 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            <h3 class="text-xl font-bold text-gray-800">Коррекционные занятия (30 минут)</h3>
+          </div>
+          <ul class="list-disc pl-5 text-gray-600">
+            <li>Диагностика</li>
+            <li>Запуск речи</li>
+            <li>Коррекция звукопроизношения</li>
+            <li>Работа с детьми с ограниченными возможностями здоровья</li>
+            <li>Развитие внимания, памяти, мышления</li>
+          </ul>
+          <div class="flex items-end mt-auto">
+            <button onclick="showModal('correctional')" class="mt-4 border-2 border-gray-400 bg-transparent text-gray-700 px-3 py-3 rounded-md hover:bg-gradient-to-r hover:from-blue-500 hover:to-green-400 hover:text-white transition">СТОИМОСТЬ</button>
+          </div>
+        </div>
+        <!-- Развитие речи и математика -->
+        <div class="bg-white p-6 rounded-xl shadow-md card-hover min-h-[250px]">
+          <div class="flex items-center mb-4">
+            <svg class="w-8 h-8 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path></svg>
+            <h3 class="text-xl font-bold text-gray-800">Развитие речи и математика (30 минут)</h3>
+          </div>
+          <ul class="list-disc pl-5 text-gray-600">
+            <li>Развитие речи, расширение словарного запаса</li>
+            <li>Развитие элементарных математических <br>представлений</li>
+            <li>Развитие мелкой моторики</li>
+            <li>Расширение кругозора</li>
+            <li>Задания на логику и воображение</li>
+          </ul>
+          <div class="flex items-end mt-auto">
+            <button onclick="showModal('speech-math')" class="mt-4 border-2 border-gray-400 bg-transparent text-gray-700 px-3 py-3 rounded-md hover:bg-gradient-to-r hover:from-blue-500 hover:to-green-400 hover:text-white transition">СТОИМОСТЬ</button>
+          </div>
+        </div>
+        <!-- Подготовка к школе -->
+        <div class="bg-white p-6 rounded-xl shadow-md card-hover min-h-[250px]">
+          <div class="flex items-center mb-4">
+            <svg class="w-8 h-8 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path></svg>
+            <h3 class="text-xl font-bold text-gray-800">Подготовка к школе (40 минут)</h3>
+          </div>
+          <ul class="list-disc pl-5 text-gray-600">
+            <li>Диагностика</li>
+            <li>Развитиheiten
+            <li>Обучение грамоте, звуковому анализу слов, <br>чтению</li>
+            <li>Развитие элементарных математических представлений, обучение решению примеров <br>и составу числа</li>
+          </ul>
+          <div class="flex items-end mt-auto">
+            <button onclick="showModal('school-prep')" class="mt-4 border-2 border-gray-400 bg-transparent text-gray-700 px-3 py-3 rounded-md hover:bg-gradient-to-r hover:from-blue-500 hover:to-green-400 hover:text-white transition">СТОИМОСТЬ</button>
+          </div>
+        </div>
+        <!-- Занятия онлайн -->
+        <div class="bg-white p-6 rounded-xl shadow-md card-hover min-h-[250px]">
+          <div class="flex items-center mb-4">
+            <svg class="w-8 h-8 text-blue-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+            <h3 class="text-xl font-bold text-gray-800">Занятия онлайн (40 минут, Zoom)</h3>
+          </div>
+          <ul class="list-disc pl-5 text-gray-600">
+            <li>Подготовка к школе (включая обучение письму и чтению)</li>
+            <li>Развитие речи (работа над произношением и словарного запаса)</li>
+            <li>Развитие математики (освоение счета и простых задач)</li>
+            <li>Логопедические занятия (коррекция звукопроизношения и диагностика)</li>
+          </ul>
+          <div class="flex items-end mt-auto">
+            <button onclick="showModal('online')" class="mt-4 border-2 border-gray-400 bg-transparent text-gray-700 px-3 py-3 rounded-md hover:bg-gradient-to-r hover:from-blue-500 hover:to-green-400 hover:text-white transition">СТОИМОСТЬ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cabinet -->
+  <section id="cabinet" class="max-w-6xl mx-auto py-12 px-4 animate-section">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-800">Кабинет</h2>
+    <p class="text-xl text-gray-700 p-8 mb-6 text-center">
+      Занятия проводятся в оборудованном и уютном кабинете, расположенному по адресу: г. Иркутск, пер. Пулковский, 24/2, центр развития ребёнка "Маячок".
+    </p>
+    <div class="w-full h-96 mb-6 rounded-xl shadow-lg overflow-hidden">
+      <iframe id="map_155841190" frameborder="0" width="100%" height="600px" src="https://makemap.2gis.ru/widget?data=eJw1jk1rg0AQhv_L9Cphd3XVCDmUQD9IKUkvpQ05iE7SLasj6wSaiv-9o0nnOM877zwDUKgxYP2I1CAHhz0U-wH40iEU8IAlnwNCBF2gDgPPfICKPAXhd8rk-miEs2M_XahNflIvxx2_rrX6eHr7Xt-nm91qJZEa-yq4jh21EpTF73Nb4w8UWv3PGMHpKnKZ3twstuRalnxFIuvakmdJrZKFMVobG1mziK0x6fIgBa6GIrXJeIigKbst9e76cQBfMhS3bJzaWBp0lkfgJ3yrU1lmk2Wa2zQTQaJGSCatok7ev38h-s95y-GM4x_ylGBA" sandbox="allow-modals allow-forms allow-scripts allow-same-origin allow-popups allow-top-navigation-by-user-activation"></iframe>
+    </div>
+    <div class="cabinet-grid">
+      <img src="pic/1.jpg" alt="Кабинет 1" class="card-hover">
+      <img src="pic/2.jpg" alt="Кабинет 2" class="card-hover">
+      <img src="pic/3.jpg" alt="Кабинет 3" class="card-hover">
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="bg-white/90 py-12 animate-section">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-800">Ваши отзывы</h2>
+<div class="reviews-slider">
+  <div class="review-card">
+    Добрый день, Анастасия! Спасибо Вам огромное за большой вклад в наших деток! Вы для них первый учитель) С Вами они получили очень хороший старт для будущего. Благодарим за индивидуальный и креативный подход к ребятам. Желаем профессионального роста, оптимизма, крепкого здоровья и успехов во всем!!!
+  </div>
+  <div class="review-card">    
+Хочу выразить благодарность логопеду - дифектологу Анастасии Николаевне за огромную работу за то время что мы ходим(6 месяцев). Занятия, проводимые Анастасией Николаевной на высоком профессиональном уровне и в то же время в интересной игровойформе, что очень важно для ребенка. Домашние задания выполняются с большим интересом и желанием, улучшилась память и расширился кругозор. Анастасия Николаевна замечательный логопед, а все занятия проходят очень продуктивно и постоянно наблюдается результат. Педагог нашла подход к ребенку и сынок с удовольствием посещает каждое занятие.
+  </div>
+  <div class="review-card">
+   Спасибо большое за занятия, мы ещё не прощаемся на каникулы, но хочу рассказать вам, что очень классные результаты у Сони! Что мы все это видим, она начала не просто считать в слух, ещё и писать примеры. Мы с ней в игровой форме примеры считаем в ежедневной жизни. Она периодически выдаёт стишки, которые вы с ней разучивали, мы очень довольны и хотим продолжать заниматься.
+  </div>
+  <div class="review-card">
+    Хочу выразить огромную благодарность Анастасии Николаевне за ее замечательную работу с нашей дочерью при подготовке к школе. Благодаря интересным и увлекательным занятиям в игровой форме ребенок с удовольствием осваивает новый материал, быстро запоминает и применяет полученные знания. Атмосфера на уроках всегда доброжелательная и поддерживающая, что помогает чувствовать себя уверенно и мотивирует на дальнейшее обучение. Видно, что Анастасия Николаевна любит свое дело и умеет найти подход к каждому ребенку. Мы очень рады, что именно она помогает нам сделать первые шаги к успешному обучению в школе!
+  </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contacts" class="max-w-6xl mx-auto py-12 px-4 animate-section">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-8 text-gray-800">Записаться на занятие</h2>
+    <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+      <!-- Profile Image -->
+      <div class="w-full md:w-1/2 flex justify-center">
+        <img src="https://avatars.mds.yandex.net/get-yapic/48449/zwV57IMFIngDhUoi1vxNqDxrbo-1/orig" alt="Анастасия Николаевна" class="w-56 h-56 md:w-72 md:h-72 rounded-full profile-img">
+      </div>
+      <!-- Social Links -->
+      <div class="w-full md:w-1/2 flex flex-col items-center justify-center gap-6">
+        <div class="flex flex-col justify-center space-y-4 w-full max-w-xs">
+          <a href="https://www.instagram.com/anastasiya.deff?utm_source=qr&igsh=ZTY5bTMydnQwZjht" target="_blank" class="flex items-center justify-center border-2 border-gray-400 bg-transparent text-gray-700 px-4 py-3 rounded-md social-button">
+            <svg class="w-8 h-8 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+              <radialGradient id="instaGradient" cx="19.38" cy="42.035" r="44.899" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#fd5"/>
+                <stop offset=".328" stop-color="#ff543f"/>
+                <stop offset=".348" stop-color="#fc5245"/>
+                <stop offset=".504" stop-color="#e64771"/>
+                <stop offset=".643" stop-color="#d53e91"/>
+                <stop offset=".761" stop-color="#cc39a4"/>
+                <stop offset=".841" stop-color="#c837ab"/>
+              </radialGradient>
+              <path fill="url(#instaGradient)" d="M34.017,41.99l-20,0.019c-4.4,0.004-8.003-3.592-8.008-7.992l-0.019-20c-0.004-4.4,3.592-8.003,7.992-8.008l20-0.019c4.4-0.004,8.003,3.592,8.008,7.992l0.019,20C42.014,38.383,38.417,41.986,34.017,41.99z"/>
+              <radialGradient id="instaGradient2" cx="11.786" cy="5.54" r="29.813" gradientTransform="matrix(1 0 0 .6663 0 1.849)" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#4168c9"/>
+                <stop offset=".999" stop-color="#4168c9" stop-opacity="0"/>
+              </radialGradient>
+              <path fill="url(#instaGradient2)" d="M34.017,41.99l-20,0.019c-4.4,0.004-8.003-3.592-8.008-7.992l-0.019-20c-0.004-4.4,3.592-8.003,7.992-8.008l20-0.019c4.4-0.004,8.003,3.592,8.008,7.992l0.019,20C42.014,38.383,38.417,41.986,34.017,41.99z"/>
+              <path fill="#fff" d="M24,31c-3.859,0-7-3.14-7-7s3.141-7,7-7s7,3.14,7,7S27.859,31,24,31z M24,19c-2.757,0-5,2.243-5,5s2.243,5,5,5s5-2.243,5-5S26.757,19,24,19z"/>
+              <circle cx="31.5" cy="16.5" r="1.5" fill="#fff"/>
+              <path fill="#fff" d="M30,37H18c-3.859,0-7-3.14-7-7V18c0-3.86,3.141-7,7-7h12c3.859,0,7,3.14,7,7v12C37,33.86,33.859,37,30,37z M18,13c-2.757,0-5,2.243-5,5v12c0,2.757,2.243,5,5,5h12c2.757,0,5-2.243,5-5V18c0-2.757-2.243-5-5-5H18z"/>
+            </svg>
+            <span>Записаться</span>
+          </a>
+          <a href="https://wa.me/qr/VG5SWM54T3WLD1" target="_blank" class="flex items-center justify-center border-2 border-gray-400 bg-transparent text-gray-700 px-4 py-3 rounded-md social-button">
+            <svg class="w-8 h-8 mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+              <path fill="#fff" d="M4.9,43.3l2.7-9.8C5.9,30.6,5,27.3,5,24C5,13.5,13.5,5,24,5c5.1,0,9.8,2,13.4,5.6C41,14.2,43,18.9,43,24c0,10.5-8.5,19-19,19c0,0,0,0,0,0h0c-3.2,0-6.3-0.8-9.1-2.3L4.9,43.3z"/>
+              <path fill="#fff" d="M4.9,43.8c-0.1,0-0.3-0.1-0.4-0.1c-0.1-0.1-0.2-0.3-0.1-0.5L7,33.5c-1.6-2.9-2.5-6.2-2.5-9.6C4.5,13.2,13.3,4.5,24,4.5c5.2,0,10.1,2,13.8,5.7c3.7,3.7,5.7,8.6,5.7,13.8c0,10.7-8.7,19.5-19.5,19.5c-3.2,0-6.3-0.8-9.1-2.3L5,43.8C5,43.8,4.9,43.8,4.9,43.8z"/>
+              <path fill="#cfd8dc" d="M24,5c5.1,0,9.8,2,13.4,5.6C41,14.2,43,18.9,43,24c0,10.5-8.5,19-19,19h0c-3.2,0-6.3-0.8-9.1-2.3L4.9,43.3l2.7-9.8C5.9,30.6,5,27.3,5,24C5,13.5,13.5,5,24,5 M24,43L24,43L24,43 M24,43L24,43L24,43 M24,4L24,4C13,4,4,13,4,24c0,3.4,0.8,6.7,2.5,9.6L3.9,43c-0.1,0.3,0,0.7,0.3,1c0.2,0.2,0.4,0.3,0.7,0.3c0.1,0,0.2,0,0.3,0l9.7-2.5c2.8,1.5,6,2.2,9.2,2.2c11,0,20-9,20-20c0-5.3-2.1-10.4-5.8-14.1C34.4,6.1,29.4,4,24,4L24,4z"/>
+              <path fill="#40c351" d="M35.2,12.8c-3-3-6.9-4.6-11.2-4.6C15.3,8.2,8.2,15.3,8.2,24c0,3,0.8,5.9,2.4,8.4L11,33l-1.6,5.8l6-1.6l0.6,0.3c2.4,1.4,5.2,2.2,8,2.2h0c8.7,0,15.8-7.1,15.8-15.8C39.8,19.8,38.2,15.8,35.2,12.8z"/>
+              <path fill="#fff" fill-rule="evenodd" d="M19.3,16c-0.4-0.8-0.7-0.8-1.1-0.8c-0.3,0-0.6,0-0.9,0s-0.8,0.1-1.3,0.6c-0.4,0.5-1.7,1.6-1.7,4s1.7,4.6,1.9,4.9s3.3,5.3,8.1,7.2c4,1.6,4.8,1.3,5.7,1.2c0.9-0.1,2.8-1.1,3.2-2.3c0.4-1.1,0.4-2.1,0.3-2.3c-0.1-0.2-0.4-0.3-0.9-0.6s-2.8-1.4-3.2-1.5c-0.4-0.2-0.8-0.2-1.1,0.2c-0.3,0.5-1.2,1.5-1.5,1.9c-0.3,0.3-0.6,0.4-1,0.1c-0.5-0.2-2-0.7-3.8-2.4c-1.4-1.3-2.4-2.8-2.6-3.3c-0.3-0.5,0-0.7,0.2-1c0.2-0.2,0.5-0.6,0.7-0.8c0.2-0.3,0.3-0.5,0.5-0.8c0.2-0.3,0.1-0.6,0-0.8C20.6,19.3,19.7,17,19.3,16z" clip-rule="evenodd"/>
+            </svg>
+            <span>Записаться</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal for Prices -->
+  <div id="modal-correctional" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-xl max-w-md w-full shadow-lg">
+      <h3 class="text-xl font-bold mb-4 text-gray-800">Стоимость коррекционных занятий</h3>
+      <ul class="list-disc pl-5 text-gray-600">
+        <li>Диагностика - 800 руб</li>
+        <li>Разовое занятие - 1000 руб</li>
+        <li>Абонемент на 4 занятия (925 руб/зан) - 3700 руб</li>
+        <li>Абонемент на 8 занятий (900 руб/зан) - 7200 руб</li>
+      </ul>
+      <button onclick="closeModal('correctional')" class="mt-4 border-2 border-gray-400 bg-transparent text-gray-700 px-3 py-3 rounded-md hover:bg-gradient-to-r hover:from-blue-500 hover:to-green-400 hover:text-white transition">Закрыть</button>
+    </div>
+  </div>
+  <div id="modal-speech-math" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-xl max-w-md w-full shadow-lg">
+      <h3 class="text-xl font-bold mb-4 text-gray-800">Стоимость занятий по развитию речи и математике</h3>
+      <ul class="list-disc pl-5 text-gray-600">
+        <li>Разовое занятие - 750 руб</li>
+        <li>Абонемент на 4 занятия (700 руб/зан) - 2800 руб</li>
+        <li>Абонемент на 8 занятий (650 руб/зан) - 5200 руб</li>
+      </ul>
+      <button onclick="closeModal('speech-math')" class="mt-4 border-2 border-gray-400 bg-transparent text-gray-700 px-3 py-3 rounded-md hover:bg-gradient-to-r hover:from-blue-500 hover:to-green-400 hover:text-white transition">Закрыть</button>
+    </div>
+  </div>
+  <div id="modal-school-prep" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-xl max-w-md w-full shadow-lg">
+      <h3 class="text-xl font-bold mb-4 text-gray-800">Стоимость подготовки к школе</h3>
+      <ul class="list-disc pl-5 text-gray-600">
+        <li>Диагностика - 800 руб</li>
+        <li>Разовое занятие - 900 руб</li>
+        <li>Абонемент на 4 занятия (850 руб/зан) - 3400 руб</li>
+        <li>Абонемент на 8 занятий (800 руб/зан) - 6400 руб</li>
+      </ul>
+      <button onclick="closeModal('school-prep')" class="mt-4 border-2 border-gray-400 bg-transparent text-gray-700 px-3 py-3 rounded-md hover:bg-gradient-to-r hover:from-blue-500 hover:to-green-400 hover:text-white transition">Закрыть</button>
+    </div>
+  </div>
+  <div id="modal-online" class="modal fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+    <div class="bg-white p-6 rounded-xl max-w-md w-full shadow-lg">
+      <h3 class="text-xl font-bold mb-4 text-gray-800">Стоимость онлайн-занятий</h3>
+      <ul class="list-disc pl-5 text-gray-600">
+        <li>Диагностика - 500 руб</li>
+        <li>Разовое занятие - 800 руб</li>
+        <li>Абонемент на 4 занятия (750 руб/зан) - 3000 руб</li>
+        <li>Абонемент на 8 занятий (700 руб/зан) - 5600 руб</li>
+      </ul>
+      <button onclick="closeModal('online')" class="mt-4 border-2 border-gray-400 bg-transparent text-gray-700 px-3 py-3 rounded-md hover:bg-gradient-to-r hover:from-blue-500 hover:to-green-400 hover:text-white transition">Закрыть</button>
+    </div>
+  </div>
+
+  <script>
+    // Modal functionality
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.modal').forEach(modal => {
+        modal.classList.remove('show');
+      });
+    });
+
+    function showModal(type) {
+      document.getElementById(`modal-${type}`).classList.add('show');
+    }
+
+    function closeModal(type) {
+      document.getElementById(`modal-${type}`).classList.remove('show');
+    }
+  </script>
+</body>
+</html>
